@@ -1,137 +1,327 @@
-// Hamburger menu functionality
-document.addEventListener("DOMContentLoaded", () => {
-  console.log("Website loaded successfully!");
-  
-  const hamburger = document.getElementById('hamburger');
-  const navLinks = document.getElementById('navLinks');
-  
-  // Toggle mobile menu
-  if (hamburger) {
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      navLinks.classList.toggle('active');
-    });
-  }
-  
-  // Close menu when clicking on a link
-  const navItems = document.querySelectorAll('.nav-links a');
-  navItems.forEach(item => {
-    item.addEventListener('click', () => {
-      hamburger.classList.remove('active');
-      navLinks.classList.remove('active');
-    });
-  });
-  
-  // Close menu when clicking outside
-  document.addEventListener('click', (e) => {
-    if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
-      hamburger.classList.remove('active');
-      navLinks.classList.remove('active');
-    }
-  });
-  
-  // Smooth scroll behavior for internal links
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        target.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-      }
-    });
-  });
-  
-  // Add scroll effect to navigation
-  let lastScroll = 0;
-  const nav = document.querySelector('nav');
-  
-  window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-    
-    if (currentScroll <= 0) {
-      nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
-    } else {
-      nav.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.2)';
-    }
-    
-    lastScroll = currentScroll;
-  });
-  
-  // Intersection Observer for animations
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
-  
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-      }
-    });
-  }, observerOptions);
-  
-  // Observe elements for fade-in animation
-  const animatedElements = document.querySelectorAll('.service-card, .gallery-item, .contact-details, .contact-form-modern');
-  animatedElements.forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(el);
-  });
+/* =========================================================================
+   Evolve Events and Promotions — site behaviour
+   Every module guards for missing elements so one page's markup can't
+   break the shared script.
+   ========================================================================= */
 
-  // WhatsApp Contact Form Handler
-  const contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    contactForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-      
-      const name = document.getElementById('name').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const service = document.getElementById('service').value;
-      const message = document.getElementById('message').value.trim();
-      
-      // Build WhatsApp message
-      let whatsappMessage = `Hi, I'm ${name}.\n`;
-      whatsappMessage += `Phone: ${phone}\n`;
-      if (service) {
-        whatsappMessage += `Service Interested: ${service}\n`;
-      }
-      whatsappMessage += `\nMessage:\n${message}`;
-      
-      // Encode message for URL
-      const encodedMessage = encodeURIComponent(whatsappMessage);
-      
-      // WhatsApp number (91 is India code, remove + and spaces)
-      const whatsappNumber = '919846090694';
-      
-      // Create WhatsApp URL
-      const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
-      
-      // Open WhatsApp in new tab
-      window.open(whatsappURL, '_blank');
-      
-      // Reset form
-      contactForm.reset();
+(function () {
+  'use strict';
+
+  var WHATSAPP_NUMBER = '919846090694';
+  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------------------------------------------------------------
+     Mobile navigation
+     --------------------------------------------------------------------- */
+  function initNav() {
+    var nav = document.querySelector('.site-nav');
+    var toggle = document.getElementById('navToggle');
+    var links = document.getElementById('navLinks');
+
+    if (nav) {
+      var onScroll = function () {
+        nav.classList.toggle('is-scrolled', window.scrollY > 40);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    if (!toggle || !links) return;
+
+    var close = function () {
+      toggle.setAttribute('aria-expanded', 'false');
+      links.classList.remove('is-open');
+    };
+
+    toggle.addEventListener('click', function () {
+      var open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      links.classList.toggle('is-open', !open);
+    });
+
+    links.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', close);
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!links.classList.contains('is-open')) return;
+      if (toggle.contains(event.target) || links.contains(event.target)) return;
+      close();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') close();
+    });
+
+    // Reset menu state when the layout returns to desktop.
+    window.matchMedia('(min-width: 901px)').addEventListener('change', function (e) {
+      if (e.matches) close();
     });
   }
 
-  // Animate gallery items on scroll
-  const galleryItems = document.querySelectorAll('.gallery-item');
-  galleryItems.forEach((item, index) => {
-    item.style.animationDelay = `${index * 0.1}s`;
-  });
+  /* ---------------------------------------------------------------------
+     Scroll reveal
+     --------------------------------------------------------------------- */
+  function initReveal() {
+    var items = document.querySelectorAll('.reveal');
+    if (!items.length) return;
 
-  // Add loading animation to images
-  const images = document.querySelectorAll('img');
-  images.forEach(img => {
-    img.addEventListener('load', function() {
-      this.style.opacity = '1';
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        // Also reveal anything already scrolled past — a jump to an anchor or a
+        // fast flick can skip an element entirely, leaving it stuck at opacity 0.
+        var alreadyPassed = entry.boundingClientRect.bottom < 0;
+        if (!entry.isIntersecting && !alreadyPassed) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+    items.forEach(function (el, index) {
+      // Stagger siblings inside the same grid without hard-coding delays.
+      var offset = Number(el.dataset.revealDelay);
+      el.style.transitionDelay = (isNaN(offset) ? Math.min(index % 4, 3) * 90 : offset) + 'ms';
+      observer.observe(el);
     });
+  }
+
+  /* ---------------------------------------------------------------------
+     Animated stat counters
+     --------------------------------------------------------------------- */
+  function initCounters() {
+    var counters = document.querySelectorAll('[data-count]');
+    if (!counters.length) return;
+
+    var run = function (el) {
+      var target = Number(el.dataset.count);
+      if (isNaN(target)) return;
+      var suffix = el.dataset.countSuffix || '';
+
+      if (prefersReducedMotion) {
+        el.textContent = target + suffix;
+        return;
+      }
+
+      var duration = 1400;
+      var start = null;
+
+      var tick = function (timestamp) {
+        if (start === null) start = timestamp;
+        var progress = Math.min((timestamp - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+
+      requestAnimationFrame(tick);
+    };
+
+    if (!('IntersectionObserver' in window)) {
+      counters.forEach(run);
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        run(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(function (el) { observer.observe(el); });
+  }
+
+  /* ---------------------------------------------------------------------
+     Gallery lightbox
+     --------------------------------------------------------------------- */
+  function initLightbox() {
+    var triggers = Array.prototype.slice.call(document.querySelectorAll('.gallery__item'));
+    var lightbox = document.getElementById('lightbox');
+    if (!triggers.length || !lightbox) return;
+
+    var image = lightbox.querySelector('.lightbox__img');
+    var caption = lightbox.querySelector('.lightbox__caption');
+    var btnClose = lightbox.querySelector('.lightbox__btn--close');
+    var btnPrev = lightbox.querySelector('.lightbox__btn--prev');
+    var btnNext = lightbox.querySelector('.lightbox__btn--next');
+    var index = 0;
+    var lastFocused = null;
+
+    var show = function (i) {
+      index = (i + triggers.length) % triggers.length;
+      var source = triggers[index].querySelector('img');
+      if (!source) return;
+      image.src = source.currentSrc || source.src;
+      image.alt = source.alt;
+      caption.textContent = source.alt;
+      caption.setAttribute('aria-label', 'Image ' + (index + 1) + ' of ' + triggers.length);
+    };
+
+    var open = function (i) {
+      lastFocused = document.activeElement;
+      show(i);
+      lightbox.classList.add('is-open');
+      lightbox.removeAttribute('aria-hidden');
+      document.body.style.overflow = 'hidden';
+      // The dialog is still `visibility: hidden` this frame, so focus() would
+      // be ignored — wait for the style change to land.
+      requestAnimationFrame(function () { btnClose.focus(); });
+    };
+
+    var close = function () {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      image.removeAttribute('src');
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    };
+
+    triggers.forEach(function (trigger, i) {
+      trigger.addEventListener('click', function () { open(i); });
+    });
+
+    btnClose.addEventListener('click', close);
+    btnPrev.addEventListener('click', function () { show(index - 1); });
+    btnNext.addEventListener('click', function () { show(index + 1); });
+
+    lightbox.addEventListener('click', function (event) {
+      if (event.target === lightbox) close();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (event.key === 'Escape') close();
+      if (event.key === 'ArrowLeft') show(index - 1);
+      if (event.key === 'ArrowRight') show(index + 1);
+      if (event.key === 'Tab') {
+        // Keep focus inside the dialog.
+        var focusables = [btnClose, btnPrev, btnNext];
+        var pos = focusables.indexOf(document.activeElement);
+        event.preventDefault();
+        var next = event.shiftKey ? pos - 1 : pos + 1;
+        focusables[(next + focusables.length) % focusables.length].focus();
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     Contact form → WhatsApp
+     --------------------------------------------------------------------- */
+  function initContactForm() {
+    var form = document.getElementById('contactForm');
+    if (!form) return;
+
+    var status = document.getElementById('formStatus');
+
+    var setError = function (field, message) {
+      var wrap = field.closest('.form-field');
+      if (!wrap) return;
+      var slot = wrap.querySelector('.error');
+      wrap.classList.toggle('has-error', Boolean(message));
+      field.setAttribute('aria-invalid', message ? 'true' : 'false');
+      if (slot) slot.textContent = message || '';
+    };
+
+    var validate = function () {
+      var ok = true;
+      var name = form.elements.name;
+      var phone = form.elements.phone;
+      var message = form.elements.message;
+
+      if (!name.value.trim()) {
+        setError(name, 'Please enter your name.');
+        ok = false;
+      } else {
+        setError(name, '');
+      }
+
+      // Accept 10–15 digits, ignoring spaces, dashes, brackets and a leading +.
+      var digits = phone.value.replace(/[^\d]/g, '');
+      if (digits.length < 10 || digits.length > 15) {
+        setError(phone, 'Please enter a valid phone number.');
+        ok = false;
+      } else {
+        setError(phone, '');
+      }
+
+      if (message.value.trim().length < 10) {
+        setError(message, 'Please tell us a little more (at least 10 characters).');
+        ok = false;
+      } else {
+        setError(message, '');
+      }
+
+      return ok;
+    };
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      if (!validate()) {
+        var firstError = form.querySelector('.has-error input, .has-error textarea');
+        if (firstError) firstError.focus();
+        return;
+      }
+
+      var lines = [
+        'Hi Evolve Events, I would like to enquire.',
+        '',
+        'Name: ' + form.elements.name.value.trim(),
+        'Phone: ' + form.elements.phone.value.trim()
+      ];
+
+      if (form.elements.service.value) {
+        lines.push('Service: ' + form.elements.service.value);
+      }
+
+      lines.push('', 'Message:', form.elements.message.value.trim());
+
+      var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+      var opened = window.open(url, '_blank', 'noopener');
+
+      if (!opened) {
+        // Popup blocked — navigate in place rather than silently failing.
+        window.location.href = url;
+        return;
+      }
+
+      form.reset();
+      if (status) {
+        status.hidden = false;
+        status.textContent = 'Thanks! WhatsApp is opening with your message — press send to reach us.';
+      }
+    });
+
+    // Clear an error as soon as the visitor starts fixing it.
+    form.querySelectorAll('input, textarea').forEach(function (field) {
+      field.addEventListener('input', function () {
+        var wrap = field.closest('.form-field');
+        if (wrap && wrap.classList.contains('has-error')) setError(field, '');
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     Current year in the footer
+     --------------------------------------------------------------------- */
+  function initYear() {
+    document.querySelectorAll('[data-year]').forEach(function (el) {
+      el.textContent = String(new Date().getFullYear());
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    initNav();
+    initReveal();
+    initCounters();
+    initLightbox();
+    initContactForm();
+    initYear();
   });
-});
-  
+})();

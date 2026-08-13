@@ -10,50 +10,47 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  
-  <!-- Additional SEO Meta Tags -->
+
   <meta name="theme-color" content="#4b0082">
   <meta name="msapplication-TileColor" content="#4b0082">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="format-detection" content="telephone=yes">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  
+
   <!-- Geo Tags -->
   <meta name="geo.region" content="IN-KL">
   <meta name="geo.placename" content="Kochi">
   <meta name="geo.position" content="9.9940;76.2630">
   <meta name="ICBM" content="9.9940, 76.2630">
-  
-  <!-- Open Graph Meta Tags -->
+
+  <!-- Open Graph -->
   <meta property="og:title" content="Evolve Events and Promotions - Professional Event Management">
   <meta property="og:description" content="Making ideas happen! Professional event management, vehicle branding, and promotional services in Kochi, Kerala.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://evolve-events.lokaai.in/">
   <meta property="og:image" content="https://evolve-events.lokaai.in/images/home.jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An Evolve Events and Promotions brand activation in Kochi">
   <meta property="og:site_name" content="Evolve Events and Promotions">
   <meta property="og:locale" content="en_IN">
-  
-  <!-- Twitter Card Meta Tags -->
+
+  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Evolve Events and Promotions - Professional Event Management">
   <meta name="twitter:description" content="Making ideas happen! Professional event management, vehicle branding, and promotional services in Kochi, Kerala.">
   <meta name="twitter:image" content="https://evolve-events.lokaai.in/images/home.jpeg">
-  
-  <!-- Canonical URL -->
+
   <link rel="canonical" href="https://evolve-events.lokaai.in/">
-  
-  <!-- Preconnect for performance -->
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/home.jpeg" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
-  
-  <!-- Schema.org Structured Data -->
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -76,6 +73,8 @@
       "latitude": 9.9940,
       "longitude": 76.2630
     },
+    "founder": { "@type": "Person", "name": "Sandeep K D" },
+    "areaServed": { "@type": "Place", "name": "Kerala, India" },
     "sameAs": [],
     "priceRange": "$$"
   }
@@ -83,48 +82,310 @@
 </head>
 <body>
 
-  <nav>
-    <a href="index.html" class="nav-brand">Evolve Events</a>
-    <div class="hamburger" id="hamburger">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-    <div class="nav-links" id="navLinks">
-      <a href="index.html">Home</a>
-      <a href="about.html">About Us</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="services.html">Services</a>
-      <a href="contact.html">Contact</a>
-    </div>
-  </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <section id="home">
-    <img src="images/home.jpeg" alt="home" class="hero-image">
-  
-    <!-- subtle tint so text is readable on any photo -->
-    <div class="hero-overlay" aria-hidden="true"></div>
-  
-    <div class="hero-content" role="banner" aria-label="Homepage banner">
-      <h1 class="hero-title">Evolve Events and Promotions</h1>
-      <p class="hero-tagline">Making ideas happen!</p>
-    </div>
-  </section>
-  
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <img class="brand-logo" src="images/logo-lockup.png" alt="Evolve Events and Promotions" width="760" height="188">
+        <span class="brand-tagline">Events and Promotions</span>
+      </a>
 
-  <script src="script.js"></script>
-  <footer class="tiny-footer" role="contentinfo" aria-label="Site footer">
-    <div class="tiny-footer-inner">
-      <p class="tf-copy">© 2025 Evolve Events and Promotions | All rights reserved.</p>
-      <p class="tf-credit">Designed &amp; Developed by <a href="https://rs.lokaai.in/" class="tf-link" target="_blank" rel="noopener noreferrer">Roshni Stephen</a> | Powered by <a href="https://lokaai.in/" class="tf-link" target="_blank" rel="noopener noreferrer">LOKA AI</a> – Smart AI tools for daily life</p>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a href="contact.html" class="btn btn--gold nav-cta">Get a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================ HERO ============================ -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero__media">
+        <img src="images/home.jpeg" alt="Evolve Events and Promotions running a branded promotional activity in Kochi" width="3000" height="2000" fetchpriority="high">
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Event Management &amp; Brand Activation</p>
+          <h1 class="hero__title">Evolve Events <em>and Promotions</em></h1>
+          <p class="hero__tagline">
+            <strong>Making ideas happen!</strong> For over eight years we have partnered with premium brands
+            and organisations across Kerala to deliver vehicle branding, promoter activities and complete
+            branding solutions — planned with creativity, run with calm precision.
+          </p>
+
+          <div class="btn-row">
+            <a href="contact.html" class="btn btn--gold">Plan Your Event</a>
+            <a href="services.html" class="btn btn--ghost">Explore Services</a>
+          </div>
+
+          <div class="hero__meta">
+            <span>8+ years of experience</span>
+            <span>Based in Panampally Nagar, Kochi</span>
+            <span>Serving all of Kerala</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- ============================ STATS ============================ -->
+    <section class="section section--tight" aria-label="At a glance">
+      <div class="container">
+        <div class="stats reveal">
+          <div class="stat">
+            <div class="stat__num"><span data-count="8" data-count-suffix="+">8+</span></div>
+            <p class="stat__label">Years of Experience</p>
+          </div>
+          <div class="stat">
+            <div class="stat__num"><span data-count="3">3</span></div>
+            <p class="stat__label">Core Verticals</p>
+          </div>
+          <div class="stat">
+            <div class="stat__num"><span data-count="23" data-count-suffix="+">23+</span></div>
+            <p class="stat__label">Service Offerings</p>
+          </div>
+          <div class="stat">
+            <div class="stat__num"><span data-count="16" data-count-suffix="+">16+</span></div>
+            <p class="stat__label">Projects in Our Gallery</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ SERVICES ============================ -->
+    <section class="section section--alt" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow">What We Do</p>
+          <h2 id="services-heading">Three ways we bring your brand closer to people</h2>
+          <p>
+            At EVOLVE, Events and Promotions we bring brands closer to people through creative,
+            high-impact activity — on the road, on the ground and on every surface your brand appears.
+          </p>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 17V8a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v9"/>
+                <path d="M15 10h3.4a1 1 0 0 1 .8.4l1.6 2.2a1 1 0 0 1 .2.6V17"/>
+                <circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>
+                <path d="M8.8 17.5h6.4"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Vehicle Branding</h3>
+            <p class="card__lead">Eye-catching displays that travel with your audience — buses, canters, bikes and characters on the move.</p>
+            <ul class="card__list">
+              <li>Bus Branding</li>
+              <li>Canter Activities</li>
+              <li>Bike Rally</li>
+              <li>Cartoon Character</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="8" r="3"/>
+                <path d="M3 20a6 6 0 0 1 12 0"/>
+                <path d="M16.5 6.2a3 3 0 0 1 0 5.6"/>
+                <path d="M18 20a6 6 0 0 0-2.4-4.8"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Promoter Activities</h3>
+            <p class="card__lead">Trained people on the ground to boost reach, conversations and conversions where it matters.</p>
+            <ul class="card__list">
+              <li>Leaflet Distributions</li>
+              <li>Food Sampling</li>
+              <li>Crowd Engagements</li>
+              <li>Door to Door Engagement</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="12" rx="1.5"/>
+                <path d="M12 16v4"/><path d="M8.5 20h7"/>
+                <path d="M7 8.5h6"/><path d="M7 11.5h4"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Branding Solutions</h3>
+            <p class="card__lead">Complete brand presence — from flex and office branding to hoardings, sign boards and store openings.</p>
+            <ul class="card__list">
+              <li>Flex &amp; Office Branding</li>
+              <li>Hoardings and Sign Boards</li>
+              <li>Auto Branding &amp; GSB Boards</li>
+              <li>Store Inauguration</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="btn-row btn-row--center reveal" style="margin-top: 44px;">
+          <a href="services.html" class="btn btn--outline">See all 23 services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ ABOUT PREVIEW ============================ -->
+    <section class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-layout">
+          <div class="prose reveal">
+            <p class="eyebrow">Who We Are</p>
+            <h2 id="about-heading">A trusted partner for events that people remember</h2>
+            <div class="rule" aria-hidden="true"></div>
+            <p class="lead" style="margin-top:24px;">Creative, reliable, and built to make brands stand out.</p>
+            <p>
+              For over 8 years, <strong>Sandeep K D</strong> has been leading <strong>EVOLVE, Events and Promotions</strong>,
+              a trusted event management company that partners with premium brands and organizations to deliver unique
+              and memorable experiences.
+            </p>
+            <p>
+              Sandeep and his team specialize in fundraising event planning and, with help from a strong professional
+              network, have organized many events that support charities and non-profit organizations. He believes in
+              working only with the best — from photographers and designers to artists and promoters — so every event is
+              managed with creativity, professionalism, and calm under pressure.
+            </p>
+            <div class="btn-row" style="margin-top:32px;">
+              <a href="about.html" class="btn btn--primary">More about us</a>
+            </div>
+          </div>
+
+          <aside class="aside-panel reveal" aria-labelledby="approach-heading">
+            <p class="eyebrow">Our Approach</p>
+            <h3 id="approach-heading">Why brands stay with us</h3>
+            <ul class="card__list" style="margin-top:22px;">
+              <li>Only the best collaborators — photographers, designers, artists and promoters</li>
+              <li>Creativity, professionalism and calm under pressure on every job</li>
+              <li>A strong professional network built over eight years</li>
+              <li>Specialists in fundraising events for charities and non-profits</li>
+              <li>End-to-end delivery, from concept to on-ground execution</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ GALLERY PREVIEW ============================ -->
+    <section class="section section--alt" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow">Our Work</p>
+          <h2 id="work-heading">A glimpse of recent activity</h2>
+          <p>Campaigns, activations and brand experiences delivered across Kochi and Kerala.</p>
+        </div>
+
+        <div class="gallery reveal">
+          <a class="gallery__item" href="gallery.html" aria-label="View the full gallery">
+            <img src="images/event1.jpeg" alt="Event Management Portfolio - Professional event setup" width="960" height="1280" loading="lazy" decoding="async">
+            <span class="gallery__caption">Event setup</span>
+          </a>
+          <a class="gallery__item" href="gallery.html" aria-label="View the full gallery">
+            <img src="images/event3.jpeg" alt="Promotional Event - Brand activation" width="960" height="1280" loading="lazy" decoding="async">
+            <span class="gallery__caption">Brand activation</span>
+          </a>
+          <a class="gallery__item" href="gallery.html" aria-label="View the full gallery">
+            <img src="images/event7.jpeg" alt="Marketing Campaign - Outdoor promotion" width="960" height="1280" loading="lazy" decoding="async">
+            <span class="gallery__caption">Outdoor promotion</span>
+          </a>
+          <a class="gallery__item" href="gallery.html" aria-label="View the full gallery">
+            <img src="images/event12.jpeg" alt="Event Management - Venue setup" width="960" height="1280" loading="lazy" decoding="async">
+            <span class="gallery__caption">Venue setup</span>
+          </a>
+        </div>
+
+        <div class="btn-row btn-row--center reveal" style="margin-top: 44px;">
+          <a href="gallery.html" class="btn btn--outline">View full gallery</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CTA ============================ -->
+    <section class="section section--dark cta" aria-labelledby="cta-heading">
+      <div class="container">
+        <p class="eyebrow reveal" style="justify-content:center;">Let's Talk</p>
+        <h2 id="cta-heading" class="reveal">Have an idea? Let's make it happen.</h2>
+        <p class="reveal">
+          Tell us about your brand, your budget and your timeline. We will come back with a plan you can act on.
+        </p>
+        <div class="btn-row btn-row--center reveal">
+          <a href="https://wa.me/919846090694?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20your%20event%20management%20services." class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+            Chat on WhatsApp
+          </a>
+          <a href="contact.html" class="btn btn--ghost">Send an enquiry</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-brand nav-brand--stacked">
+            <img class="brand-logo" src="images/logo-lockup.png" alt="Evolve Events and Promotions" width="760" height="188">
+            <span class="brand-tagline">Events and Promotions</span>
+          </a>
+          <p>
+            Making ideas happen. Event management, vehicle branding, promoter activities and
+            complete branding solutions from Kochi, Kerala.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get in Touch</h4>
+          <ul>
+            <li>Building No 60/44, 3rd Floor<br>JC Chambers, V 1439<br>Panampally Nagar, Kochi - 682036</li>
+            <li><a href="tel:+919846090694">+91 98460 90694</a></li>
+            <li>GSTIN: 32CEWPD1042K1ZK</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span data-year>2025</span> Evolve Events and Promotions. All rights reserved.</p>
+        <p>
+          Designed &amp; Developed by <a href="https://rs.lokaai.in/" target="_blank" rel="noopener noreferrer">Roshni Stephen</a>
+          &middot; Powered by <a href="https://lokaai.in/" target="_blank" rel="noopener noreferrer">LOKA AI</a>
+        </p>
+      </div>
     </div>
   </footer>
 
-  <!-- WhatsApp Floating Button -->
-  <a href="https://wa.me/919846090694?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20your%20event%20management%20services." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-    <span class="whatsapp-tooltip">Chat with us!</span>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+  <a href="https://wa.me/919846090694?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20your%20event%20management%20services."
+     class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+    <span class="whatsapp-float__label" aria-hidden="true">Chat with us</span>
+    <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
   </a>
-  
+
+  <script src="script.js" defer></script>
 </body>
 </html>
